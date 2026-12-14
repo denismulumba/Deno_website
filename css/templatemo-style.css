@@ -483,6 +483,7 @@ h3.profile-title {
   margin-bottom: 2px;
   overflow: hidden;
   position: relative;
+  font-size: relative;
 }
 .project-item img {
   width: 100%;
