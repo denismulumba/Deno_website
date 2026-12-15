@@ -73,8 +73,17 @@ if (typeof Object.create !== 'function') {
                 link  = e.currentTarget,
                 $elem = $(link.hash);  
 
-            e.preventDefault();             
+            // Before: intercepts every link
+            $('.sidebar a').on('click', function (e) {
+            e.preventDefault();
+            /* smooth scroll */
+});
 
+            // After: only links that start with #
+            $('.sidebar a[href^="#"]').on('click', function (e) {
+            e.preventDefault();
+             /* smooth scroll */
+});
             if ($elem.length) { // Make sure the target elem exists
 
                 
