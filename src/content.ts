@@ -1,8 +1,7 @@
 // All site text lives here. Edit this file, then run: node build.ts
 
 export interface Link { label: string; href: string }
-export type Figure = "interface" | "solvation" | "catalyst" | "mapping";
-export interface Project { figure: Figure; title: string; status: string; problem: string; work: string; tags: string[]; link?: Link }
+export interface Project { title: string; status: string; problem: string; work: string; tags: string[]; link?: Link }
 export interface Role { title: string; org: string; dates: string; points: string[] }
 export interface Talk { title: string; venue: string; date: string; award?: string }
 
@@ -21,16 +20,17 @@ export const profile = {
   ] satisfies Link[],
 };
 
-export const highlights: [value: string, label: string][] = [
-  ["Best Oral Presentation", "ACS Fall 2024, catalysis symposium"],
-  ["J. Chem. Inf. Model.", "Co-author, 2025"],
-  ["HPC + DFT", "VASP simulations on clusters"],
-  ["Python · MATLAB", "Research code and teaching"],
-];
+// Opening paragraph of each page except Home.
+export const intros = {
+  research: "I develop numerical methods for problems where different materials meet, and I use quantum simulations to look for better catalysts. The goal is to make molecular and materials analysis faster, more systematic and more reproducible.",
+  career: "I studied physics and mathematics in Uganda, then mathematical sciences in Rwanda, before starting my Ph.D. at Boise State University in 2022. Since then I have combined research with teaching.",
+  skills: "My work sits between mathematics, computing and chemistry. These are the methods and tools I use to build solvers, run simulations on computing clusters and support students.",
+  talks: "Research only matters when it is shared, debated and sharpened by other scientists. Here are talks I have given since 2024, and the awards and funding that have supported my work.",
+  contact: "I enjoy exchanging ideas with people across disciplines. I am open to research collaborations, speaking invitations and computational science roles, so if something here caught your interest, please write to me.",
+};
 
 export const projects: Project[] = [
   {
-    figure: "interface",
     title: "3D Immersed Interface Method",
     status: "2 manuscripts in preparation",
     problem: "Standard numerical methods struggle where material properties jump across a sharp boundary.",
@@ -38,7 +38,6 @@ export const projects: Project[] = [
     tags: ["Numerical PDEs", "Python", "RBF interpolation"],
   },
   {
-    figure: "solvation",
     title: "Continuum solvation across scales",
     status: "Ongoing",
     problem: "Modeling how a solvent surrounds a molecule means solving electrostatics on complex shapes.",
@@ -46,7 +45,6 @@ export const projects: Project[] = [
     tags: ["Multiscale modeling", "Electrostatics"],
   },
   {
-    figure: "catalyst",
     title: "Catalysts for turning CO₂ into methanol",
     status: "Manuscript in preparation",
     problem: "Finding materials that outperform molybdenum disulfide could help turn emissions into fuel.",
@@ -54,7 +52,6 @@ export const projects: Project[] = [
     tags: ["DFT", "VASP", "HPC"],
   },
   {
-    figure: "mapping",
     title: "Environment interaction mapping",
     status: "Published 2025",
     problem: "Analyzing how reactive a substrate surface is takes repetitive manual work.",
