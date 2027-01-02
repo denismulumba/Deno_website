@@ -8,9 +8,9 @@ export interface Talk { title: string; venue: string; date: string; award?: stri
 export const profile = {
   name: "Denis Mulumba",
   role: "Computational Scientist",
-  headline: "I build 3D numerical solvers and run quantum simulations to study molecules, materials and catalysts.",
+  headline: "I build 2D and 3D Immersed interface based numerical solvers for elliptic equations and run quantum simulations to study materials for catalysts.",
   status: "Ph.D. candidate, Boise State University · expected May 2027",
-  location: "Boise, Idaho",
+  location: "Boise, Idaho USA",
   email: "denismulumba@u.boisestate.edu",
   resume: "pages/Denis_resume_CS.pdf",
   links: [
@@ -22,8 +22,8 @@ export const profile = {
 
 // Opening paragraph of each page except Home.
 export const intros = {
-  research: "I develop numerical methods for problems where different materials meet, and I use quantum simulations to look for better catalysts. The goal is to make molecular and materials analysis faster, more systematic and more reproducible.",
-  career: "I studied physics and mathematics in Uganda, then mathematical sciences in Rwanda, before starting my Ph.D. at Boise State University in 2022. Since then I have combined research with teaching.",
+  research: " I develop the Immersed interface method for 2D and 3D Elliptic equations with emphasis on the generalized Poisson Equation for continuum solvation models and I use  DFT quantum simulations to find better catalysts for CO₂ reduction to methanol. The goal is to make molecular and materials analysis faster, more systematic and more reproducible.",
+  career: "I hold a Bachelor of Science with Education majoring in mathematics and  minor in physics from Makerere University, Uganda, I graduated with a masters degree in Mathematical Sciences from AIMS Rwanda, before starting my Ph.D. at Boise State University in 2022. Since then I have combined research with teaching.",
   skills: "My work sits between mathematics, computing and chemistry. These are the methods and tools I use to build solvers, run simulations on computing clusters and support students.",
   talks: "Research only matters when it is shared, debated and sharpened by other scientists. Here are talks I have given since 2024, and the awards and funding that have supported my work.",
   contact: "I enjoy exchanging ideas with people across disciplines. I am open to research collaborations, speaking invitations and computational science roles, so if something here caught your interest, please write to me.",
@@ -31,25 +31,18 @@ export const intros = {
 
 export const projects: Project[] = [
   {
-    title: "3D Immersed Interface Method",
+    title: "2D-3D Immersed Interface Method",
     status: "2 manuscripts in preparation",
     problem: "Standard numerical methods struggle where material properties jump across a sharp boundary.",
-    work: "Developing a 3D solver for elliptic PDEs with embedded interfaces, including the generalized Poisson equation and RBF-based interpolation.",
-    tags: ["Numerical PDEs", "Python", "RBF interpolation"],
-  },
-  {
-    title: "Continuum solvation across scales",
-    status: "Ongoing",
-    problem: "Modeling how a solvent surrounds a molecule means solving electrostatics on complex shapes.",
-    work: "Extending the interface solver to solvation models, coupling continuum PDE methods with electronic-structure calculations.",
-    tags: ["Multiscale modeling", "Electrostatics"],
+    work: "Developing a 3D solver for elliptic PDEs with embedded interfaces, including the generalized Poisson equation and Hermite RBF-based interpolation.",
+    tags: ["Numerical PDEs", "Python", "Hermite RBF interpolation"],
   },
   {
     title: "Catalysts for turning CO₂ into methanol",
     status: "Manuscript in preparation",
     problem: "Finding materials that outperform molybdenum disulfide could help turn emissions into fuel.",
     work: "Screening transition metal dichalcogenides with double vacancies using DFT on HPC clusters.",
-    tags: ["DFT", "VASP", "HPC"],
+    tags: ["DFT", "QUANTUM ESPRESSO", "HPC"],
   },
   {
     title: "Environment interaction mapping",
@@ -72,7 +65,7 @@ export const experience: Role[] = [
     title: "Teaching Assistant",
     org: "Boise State University",
     dates: "Fall 2022 – Spring 2026",
-    points: ["Debugged students' Python code for lab data analysis (Physical Chemistry Lab).", "Supported numerical methods and MATLAB programming."],
+    points: ["Debugged students' Python code for lab data analysis (Physical Chemistry Lab).", "Teaching Assistant in Introduction to Computational Mathematics with MATLAB"],
   },
   {
     title: "Data Analyst (remote)",
@@ -91,7 +84,7 @@ export const education: [degree: string, school: string, dates: string][] = [
 export const skills: [group: string, items: string[]][] = [
   ["Methods", ["Immersed Interface Method", "Multiscale / multiphysics modeling", "Density functional theory", "Continuum solvation"]],
   ["Programming", ["Python", "MATLAB"]],
-  ["Tools", ["VASP", "HPC clusters", "Linux", "Git", "LaTeX"]],
+  ["Tools", ["Quantum Espresso", "HPC clusters", "Linux", "Git", "LaTeX", "VASP"]],
   ["Languages", ["English (fluent)", "Luganda (native)"]],
 ];
 
@@ -114,4 +107,6 @@ export const awards: [name: string, detail: string][] = [
 export const press: Link[] = [
   { label: "Boise State Chemistry: student recap featuring the ACS award", href: "https://www.boisestate.edu/chemistry/2024/10/09/spring-summer-student-recap/" },
   { label: "AIMS Rwanda: my M.Sc. community", href: "https://www.aims.ac.rw/" },
+  { label: "Makerere University: my B.Sc. community", href: "https://www.mak.ac.ug/" },
+
 ];
