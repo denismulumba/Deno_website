@@ -1,10 +1,16 @@
 // Builds the site into dist/. No dependencies; needs Node 23.6+ (runs TypeScript directly).
 // The text is in src/content.ts.
+// @ts-ignore Node built-ins are available in the Node 23+ runtime.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// @ts-ignore Node built-ins are available in the Node 23+ runtime.
 import { stripTypeScriptTypes } from "node:module";
+// @ts-ignore Node built-ins are available in the Node 23+ runtime.
+import { dirname } from "node:path";
+// @ts-ignore Node built-ins are available in the Node 23+ runtime.
+import { fileURLToPath } from "node:url";
 import { awards, education, experience, intros, press, profile, projects, skills, talks, type Link } from "./src/content.ts";
 
-const here = import.meta.dirname;
+const here = dirname(fileURLToPath(import.meta.url));
 const out = `${here}/dist`;
 
 const esc = (s: string): string =>
