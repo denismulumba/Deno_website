@@ -113,7 +113,7 @@ ${map(awards, ([name, detail]) => `<li><b>${esc(name)}</b><span class="muted">${
     file: "contact.html", nav: "Contact", title: "Contact", description: `How to reach ${profile.name}.`,
     body: `${heading("Let's talk", intros.contact)}
 <a class="mail" href="mailto:${profile.email}">${profile.email}</a>
-<div class="actions"><a class="btn" href="${profile.resume}">View resume (PDF)</a>${map(profile.links, link)}</div>`,
+<div class="actions"><a class="btn" href="${profile.resume}">View resume</a>${map(profile.links, link)}</div>`,
   },
 ];
 
@@ -148,7 +148,7 @@ ${page.body}
 </main>
 <footer><div class="wrap">
   ${nav("Footer", page)}
-  <div class="actions"><a href="${profile.resume}">Resume (PDF)</a><a href="mailto:${profile.email}">Email</a>${map(profile.links, link)}</div>
+  <div class="actions"><a href="${profile.resume}">Resume</a><a href="mailto:${profile.email}">Email</a>${map(profile.links, link)}</div>
   <small>© 2027 ${esc(profile.name)}. Built by Esdras Solutions.</small>
 </div></footer>
 ${page.script ?? ""}
