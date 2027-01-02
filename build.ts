@@ -44,7 +44,7 @@ const pages: Page[] = [
     <p class="role">${esc(profile.role)}</p>
     <p class="headline">${esc(profile.headline)}</p>
     <div class="actions">
-      <a class="btn" href="${profile.resume}">View resume (PDF)</a>
+      <a class="btn" href="${profile.resume}">View resume</a>
       <a href="mailto:${profile.email}">Email me</a>
       ${map(profile.links, link)}
     </div>
