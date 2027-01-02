@@ -137,7 +137,7 @@ ${page.body}
 <footer><div class="wrap">
   ${nav("Footer", page)}
   <div class="actions"><a href="${profile.resume}">Resume (PDF)</a><a href="mailto:${profile.email}">Email</a>${map(profile.links, link)}</div>
-  <small>© 2027 ${esc(profile.name)}. Built by Esdras Fleury.</small>
+  <small>© 2027 ${esc(profile.name)}. Built by Esdras Solutions.</small>
 </div></footer>
 ${page.script ?? ""}
 </body>
