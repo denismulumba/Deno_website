@@ -132,6 +132,8 @@ const render = (page: Page): string => `<!doctype html>
 <title>${esc(profile.name)} | ${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${bundle("address.ts", "theme.ts")}
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -158,6 +160,8 @@ mkdirSync(`${out}/pages`, { recursive: true });
 for (const page of pages) writeFileSync(`${out}/${page.file}`, render(page));
 copyFileSync(`${here}/src/styles.css`, `${out}/styles.css`);
 copyFileSync(`${here}/src/portrait.jpg`, `${out}/portrait.jpg`);
+copyFileSync(`${here}/src/favicon.svg`, `${out}/favicon.svg`);
+copyFileSync(`${here}/src/apple-touch-icon.png`, `${out}/apple-touch-icon.png`);
 copyFileSync(`${here}/src/Denis_resume_CS.pdf`, `${out}/${profile.resume}`);
 // Addresses from the original site redirect to the page that now holds their content.
 const moved: [from: string, to: string][] = [
