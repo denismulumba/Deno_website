@@ -66,7 +66,7 @@ const pages: Page[] = [
     <dt>Now</dt><dd>Ph.D. candidate, Boise State University</dd>
     <dt>Graduating</dt><dd>May 2027 (expected)</dd>
     <dt>Based in</dt><dd>${esc(profile.location)}</dd>
-    <dt>Works with</dt><dd>Python, MATLAB, VASP and HPC clusters</dd>
+    <dt>Works with</dt><dd>Python, MATLAB, Quantum ESPRESSO, HPC and clusters</dd>
     <dt>Recognition</dt><dd>Best Oral Presentation, ACS Fall 2024 catalysis symposium</dd>
     <dt>Published in</dt><dd>Journal of Chemical Information and Modeling, 2025 (co-author)</dd>
   </dl>

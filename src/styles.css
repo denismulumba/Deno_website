@@ -52,7 +52,7 @@ dt { color: var(--muted); }
 dd { font-weight: 600; }
 
 .title { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-block: 56px 20px; line-height: 1.05; }
-.intro { font-size: 1.2rem; max-width: 62ch; margin-bottom: 48px; text-wrap: pretty; }
+.intro { font-size: 1.2rem; max-width: none;margin-bottom: 48px; text-wrap: pretty; }
 section + section, .columns + section { padding-top: 72px; }
 .columns section { padding-top: 0; }
 h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); letter-spacing: -.025em; margin-bottom: 32px; }
