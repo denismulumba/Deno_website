@@ -12,7 +12,7 @@ const esc = (s: string): string =>
 const map = <T>(items: T[], render: (item: T, index: number) => string): string => items.map(render).join("\n");
 const link = (l: Link): string => `<a href="${esc(l.href)}">${esc(l.label)}</a>`;
 
-// Inlined as one plain script so the page also works when opened straight from disk.
+// Inlined as one plain script, so no page needs a separate script file.
 const bundle = (...files: string[]): string => "<script>(() => {\n" + files
   .map((f) => stripTypeScriptTypes(readFileSync(`${here}/src/${f}`, "utf8")).replace(/^import .*$/gm, "").replace(/^export /gm, ""))
   .join("\n") + "})();</script>";
@@ -111,8 +111,12 @@ ${map(awards, ([name, detail]) => `<li><b>${esc(name)}</b><span class="muted">${
   },
 ];
 
+// Links leave out ".html": GitHub Pages serves skills.html at /skills. Opening dist/ straight from
+// disk therefore shows single pages only; following links needs a server that does the same.
+const address = (p: Page): string => p.file === "index.html" ? "./" : p.file.replace(/\.html$/, "");
+
 const nav = (label: string, current: Page): string =>
-  `<nav aria-label="${label}">${pages.map((p) => `<a href="${p.file}"${p === current ? ' aria-current="page"' : ""}>${p.nav}</a>`).join("")}</nav>`;
+  `<nav aria-label="${label}">${pages.map((p) => `<a href="${address(p)}"${p === current ? ' aria-current="page"' : ""}>${p.nav}</a>`).join("")}</nav>`;
 
 const render = (page: Page): string => `<!doctype html>
 <html lang="en">
@@ -121,13 +125,13 @@ const render = (page: Page): string => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(profile.name)} | ${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-${bundle("theme.ts")}
+${bundle("address.ts", "theme.ts")}
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a href="index.html"><b>${esc(profile.name)}</b></a>
+  <a href="./"><b>${esc(profile.name)}</b></a>
   ${nav("Main", page)}
   <button id="theme" type="button" hidden></button>
 </header>
@@ -154,7 +158,7 @@ const moved: [from: string, to: string][] = [
   ["CV", "career"], ["Publications", "research"], ["Contributed_Talks", "talks"], ["Newsletter", "talks"],
 ];
 for (const [from, to] of moved) {
-  const url = `../${to}.html`;
+  const url = `../${to}`;
   writeFileSync(`${out}/pages/${from}.html`,
     `<!doctype html><meta charset="utf-8"><title>Page moved</title><meta http-equiv="refresh" content="0; url=${url}"><a href="${url}">This page has moved.</a>\n`);
 }
